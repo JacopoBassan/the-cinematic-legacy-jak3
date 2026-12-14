@@ -31,7 +31,7 @@ Use an original supported Jak 3 installation and official tooling v0.3.9. Replac
 python builder/build.py --game-data "<OpenGOAL>/active/jak3/data" --tools "<OpenGOAL>/versions/official/v0.3.9" --work "<new-work-directory>" --output "<new-payload-directory>"
 ```
 
-The builder selects the native platform. `--platform windows-x64`, `--platform macos-arm64` or `--platform linux-x64` selects it explicitly. Linux support is experimental. Run `python builder/build.py --help` for the supported options. Review [current verification](verification.md) before release.
+The builder selects the native platform. `--platform windows-x64`, `--platform macos-arm64` or `--platform linux-x64` selects it explicitly. Run `python builder/build.py --help` for the supported options. Review [current verification](verification.md) before release.
 
 ## Installer packages
 

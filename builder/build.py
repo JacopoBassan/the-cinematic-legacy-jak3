@@ -444,11 +444,11 @@ def build(data,tools,work,output,config):
     skirt_source = work/'cinematic-skirt.gc'
     skirt_report = generate_skirt(project/'decompiler_out/jak3/jakc-highres-ag.asm',skirt_source)
     (work/'cinematic-skirt-report.json').write_text(json.dumps(skirt_report,indent=2))
-    command = '(begin '+territory_setup+' (asm-file "decompiler/config/jak3/all-types.gc") (asm-file '+json.dumps(skirt_source.as_posix())+' :color :write))'
+    command = '(begin '+territory_setup+' (asm-file "decompiler/config/jak3/all-types.gc") (asm-file '+platform_tools.goos_path(skirt_source)+' :color :write))'
     run([platform_tools.tool_path(tools,'goalc',config),'--game','jak3','--proj-path',project,'--disable-ansi',
          *platform_tools.compiler_options(config),
          '--cmd',command],work/'11-compile-cloth.log',env)
-    command = '(begin '+territory_setup+' (asm-file "decompiler/config/jak3/all-types.gc") (asm-file '+json.dumps(eye_source.as_posix())+' :color :write))'
+    command = '(begin '+territory_setup+' (asm-file "decompiler/config/jak3/all-types.gc") (asm-file '+platform_tools.goos_path(eye_source)+' :color :write))'
     run([platform_tools.tool_path(tools,'goalc',config),'--game','jak3','--proj-path',project,'--disable-ansi',
          *platform_tools.compiler_options(config),
          '--cmd',command],work/'12-compile-eyes.log',env)
