@@ -3,7 +3,7 @@ Apple Silicon macOS candidate. EU and supported USA discs.
 By @jacopobassan
 https://jacopobassan.me
 
-1. Install vanilla Jak 3 with OpenGOAL tooling v0.4.2.
+1. Install vanilla Jak 3 with OpenGOAL v0.4.3 or v0.4.2.
 2. Close the game. Open Features > Mods > Add from File in OpenGOAL Launcher.
    Select the Jak 3 Mac .tar.gz archive.
 3. Wait for setup, then press Play.
@@ -17,5 +17,5 @@ Allow space for the mod installation and temporary conversion.
 Logs remain in OpenGOAL-Cinematic-Builds beside the OpenGOAL installation.
 Successful builds remove temporary assets. Failed builds retain diagnostics.
 
-If you used older tooling, rebuild the vanilla game with v0.4.2 first.
+If you used tooling older than v0.4.2, rebuild the vanilla game first.
 Keep the same mod entry when updating to retain your mod saves.

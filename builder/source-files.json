@@ -38,6 +38,7 @@
     "platforms/linux-x64.json",
     "platforms/macos-arm64.json",
     "platforms/windows-x64.json",
+    "previous-tools.json",
     "requirements.txt",
     "retarget_glb.py",
     "runtime_utils.py",
@@ -64,6 +65,7 @@
     "stages/secret_outfit.py",
     "stages/static_eyes.py",
     "texture_packs.py",
+    "tool_profiles.py",
     "validate.py"
   ],
   "runtimeFiles": [
@@ -93,6 +95,7 @@
     "platform_tools.py",
     "platforms/linux-x64.json",
     "platforms/macos-arm64.json",
+    "previous-tools.json",
     "requirements.txt",
     "retarget_glb.py",
     "runtime_utils.py",
@@ -119,6 +122,7 @@
     "stages/secret_outfit.py",
     "stages/static_eyes.py",
     "texture_packs.py",
+    "tool_profiles.py",
     "validate.py"
   ]
 }

@@ -2,7 +2,7 @@ Jak 3: The Cinematic Legacy for OpenGOAL
 By @jacopobassan
 https://jacopobassan.me
 
-1. Install vanilla Jak 3 using OpenGOAL tooling v0.4.2 and a supported
+1. Install vanilla Jak 3 using OpenGOAL v0.4.3 or v0.4.2 and a supported
    EU or USA PS2 disc.
 2. Close the game. Open Features > Mods > Add from File in OpenGOAL Launcher
    and select the Jak 3 launcher ZIP.
@@ -24,5 +24,5 @@ Successful builds remove temporary assets; failed builds retain diagnostics.
 
 Use the published Mod Source for list images, author links and version updates.
 
-If you used older tooling, rebuild the vanilla game with v0.4.2 first.
+If you used tooling older than v0.4.2, rebuild the vanilla game first.
 Keep the same mod entry when updating to retain your mod saves.

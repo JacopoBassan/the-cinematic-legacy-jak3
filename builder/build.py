@@ -11,6 +11,7 @@ import struct
 import subprocess
 import sys
 import platform_tools
+import tool_profiles
 import native_archives
 
 ROOT = Path(__file__).resolve().parent
@@ -78,6 +79,7 @@ def preflight(data, tools, config, *, allow_texture_pack=False):
                 f'Graphics fingerprint mismatch: {Path(name).name} ({config["selectedSerial"]}). '
                 f'Rebuild vanilla Jak 3 with OpenGOAL {config["openGoalVersion"]} and retry. '
                 f'If it still fails, share this installer log. Fingerprint: {actual}.')
+    tool_profiles.check_sources(source, config)
     for name,expected in config['sourceTrees'].items():
         if tree_hash(source/name) != expected:
             raise ValueError(f'Unsupported or modified source/configuration tree: {name}')
@@ -536,6 +538,7 @@ def main():
     parser.add_argument('--platform',choices=platform_tools.PLATFORMS)
     args = parser.parse_args()
     config = platform_tools.select(json.loads((ROOT/'compatibility.json').read_text()),args.platform)
+    config = tool_profiles.choose(config, args.tools)
     data,tools,work,output = [p.resolve() for p in (args.game_data,args.tools,args.work,args.output)]
     if args.check:
         preflight(data,tools,config)
