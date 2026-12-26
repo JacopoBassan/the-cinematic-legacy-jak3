@@ -28,6 +28,23 @@ def load(path):
     return doc, binary, accessor
 
 
+def fit_goggle_band(points, joints, weights, names):
+    """Keep the back of the Arena band attached to the skin during head turns."""
+    # This material also contains the arm and torso straps. The rear goggle
+    # strip has two rows between the ears, including duplicated seam points.
+    x, y, z = points.T
+    rear = (abs(x) < .20) & (y > 2.40) & (z < 0)
+    if (rear.sum() != 27 or np.any(weights[rear, 2:]) or
+            not np.all(joints[rear, :2] == [names.index('neckB'), names.index('neckA')])):
+        raise ValueError('Unexpected cinematic Jak goggle band attachment')
+    # On the gameplay rig neckB carries the head. The nape blends from
+    # 20% neckA at its lower ring to a rigid head attachment at the hairline.
+    # The donor band kept up to 30% neckA even at the hairline.
+    neck = .20 * np.clip((2.486 - y[rear]) / (2.486 - 2.415), 0, 1)
+    weights[rear, 0] = 1 - neck
+    weights[rear, 1] = neck
+
+
 def retarget(low_path, high_path, output, *, donor_path=None, joint_aliases=None,
              preserve_morph_targets=False, use_default_aliases=True):
     low, _, low_acc = load(low_path)
@@ -137,6 +154,9 @@ def retarget(low_path, high_path, output, *, donor_path=None, joint_aliases=None
             for column,(joint,weight) in enumerate(ordered):
                 joints[row,column] = joint
                 weights[row,column] = weight/total
+        if (output.stem == 'jakb-c-lod0' and high_path.stem == 'jakc-highres-lod0'
+                and high['materials'][p['material']]['name'] == 'jakchires-brownstrap'):
+            fit_goggle_band(acc(p['attributes']['POSITION'])[used], joints, weights, low_names)
         attrs['JOINTS_0'] = add(joints,5121,'VEC4')
         attrs['WEIGHTS_0'] = add(weights,5126,'VEC4')
         # Each draw needs a distinct material for the effect reconstruction stage.

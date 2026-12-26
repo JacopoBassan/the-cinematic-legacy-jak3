@@ -1,444 +1,447 @@
 {
   "platform": "linux-x64",
-  "openGoalVersion": "v0.3.9",
+  "openGoalVersion": "v0.4.2",
   "tools": {
-    "extractor": "9c3ed1520ada1f505a63227fbdced5fe57394301a58e4f375968010533054299",
-    "goalc": "2537523db5c5fac4c47dd97ea34f54c795d95bdfad0439a584844b2e1254ba42",
-    "gk": "dde06494a3c707f2d30adbe8394e1e76bc157b2096700b8bb6b010f2eaf24a13"
+    "extractor": "88232881f831aac96e1c9246e2bc52ae5e333a53e001ec3b6a11ea65ed249177",
+    "gk": "0fc5f3f62c3f955cbc3d07448f3160e28a11956f770d2177977ac71f2d33caea",
+    "goalc": "af1f1b385f54d947953747ed7fa48885e306aac4efbf994700fb0dfe9137c6b1",
+    "libavcodec.so.63": "caa086f65dd0acddc2d4d63e699897ab9fd93fd3552a3dedab3b1c12c046c099",
+    "libavformat.so.63": "b91c63242ccf4edf2684f49b0d50912195e01b446557b52fbc1c650dfd69a003",
+    "libavutil.so.61": "a9cb1e924cde698f5dbed0b3cbe1847ebea4985659376a4b3a68cfae6fbd9899"
   },
   "toolArchive": {
-    "url": "https://github.com/open-goal/jak-project/releases/download/v0.3.9/opengoal-linux-v0.3.9.tar.gz",
-    "sha256": "acacd03896e09902503fee2ac98e8cb72228cfd221d8ff96b3e88a98ada04ee1"
+    "url": "https://github.com/open-goal/jak-project/releases/download/v0.4.2/opengoal-linux-v0.4.2.tar.gz",
+    "sha256": "f4e5152795a7ef30c686a57dc4b48a115295c30e899bfee4c6d339455f55600e"
   },
   "pythonRuntime": {
     "version": "3.11.18",
     "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.11.18%2B20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
     "sha256": "17c4978a36c496dc53c08899ef8dad1ad2734f6325f08d6033a1e66419e0af26"
   },
-  "validationStatus": "Linux x64 original input extraction and native archive fingerprints verified for the supported EU and USA revisions; cinematic conversion and gameplay are not validated",
+  "validationStatus": "Official v0.4.2 archive and source hashes verified. Native conversion and gameplay have not been retested.",
   "gameProfiles": {
     "jak3": {
       "SCES-52460": {
         "elfHash": 1406394940700478958,
-        "validation": "Official v0.3.9 Linux x64 original input extraction and required native archive compile passed; cinematic conversion and in-game behavior are not validated",
+        "validation": "Native archives are checked against a local build with the pinned v0.4.2 tools.",
         "defaultTerritory": 1,
         "inputs": {
-          "out/jak3/iso/GAME.CGO": "3f0822cbdd94d324c3258d3cdc62463ab8a50200e7eb2736cc3bdb2577126704",
-          "out/jak3/iso/LPATK.DGO": "0e58d73ec621c09a1ad321fc1841cececf06f0f069ff1b18ae37f76fe7da77b9",
+          "out/jak3/iso/GAME.CGO": "verify-native-rebuild",
+          "out/jak3/iso/LPATK.DGO": "verify-native-rebuild",
           "iso_data/jak3/buildinfo.json": "716427777b6474b9f24cc7ad6040a660344221b4ec0ff4c8bfa3c402eb98ae3c"
         },
         "fr3Inputs": {
           "out/jak3/fr3/GAME.fr3": {
             "firstModel": "collectables-bomb-blast-lod0",
-            "sha256": "ce2c117351e5d5347f77b59c6d4546a6571d22e7d188fb904a358f2abefe1202"
+            "sha256": "02ee87624e44d1a62998b6cbcf350dff8fcd2067b7954c82accdba872d21f59d"
           },
           "out/jak3/fr3/waspala.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "7efb51adeac55951d7f7bfb85a4e2cd59663e2d3e1d41cd968010a7c6d565004"
+            "sha256": "b417696684eea45fd5cefa1014a6c65909cf87d3328f15623d4816918af167b7"
           },
           "out/jak3/fr3/lsigklv.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "b33df1f5255906c6e4c912e832460f04348acaa50c4eada8c501e109d1e10531"
+            "sha256": "03fed093a73d873a8c7f61470e87d3ccb5a1558579496f3d35a407d67e0e8bb2"
           },
           "out/jak3/fr3/rublcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "8f5dc28626b9ea44cf1ebea8eaeefd5601fa2f77e8c508af10a89c97a2784a69"
+            "sha256": "4fd0583126cbeb11fbcca4072508e98588a525fe0a6331ff8eeb49dcdf14dafd"
           },
           "out/jak3/fr3/museum2.fr3": {
             "firstModel": "errol-lod0",
-            "sha256": "85a61b0fb36be1963a61ce89fd43339b089697ee7636a7b813ab0271bc625f58"
+            "sha256": "7cd951b0d9b526fbe2bd85e28307255ac916fbe730795cce0f85ecd76edea3cc"
           },
           "out/jak3/fr3/ltnjxhip.fr3": {
             "firstModel": "torn-highres-lod0",
-            "sha256": "9ada106d0bee1f95d132a2ed99c07fa902a20dd707be0a73eb6ba996c6d0bfa7"
+            "sha256": "95512fd373142e5f9c6b9ae8c5de175711d24d868667a509576cecd6b446e5da"
           },
           "out/jak3/fr3/lsigjakc.fr3": {
             "firstModel": "jakc-highres-lod0",
-            "sha256": "cd40e74783dc4e93da9305b2d989604a02c40300d6fed1edd225c340a91e1946"
+            "sha256": "2629555644182f9362c72d5c01d30bfce107ab6e0e3ced4ee8ec34713f6318e6"
           },
           "out/jak3/fr3/deshunt.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "6f6283395cf55dc25279b860083210cda2b4094ec107a9bc7a8dcbdf853f364c"
+            "sha256": "11b057c35ac1e2910414436d2a546c5cfaf6642d6fe3f4554b3b03141d1ba022"
           },
           "out/jak3/fr3/ljaksig.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "40f771e09006642cee77a6d5a02c30cc9d5787e9ce1d7f6b483303fe1e7aa0d2"
+            "sha256": "8fd9e0e9e34a1cf7068cd7a7c37b71b339d1887643f22442217de9c285754521"
           },
           "out/jak3/fr3/desbcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "3709019e12e2259ecf574072770f07a78afc0fb9ad4e32da0002a2de059d2da9"
+            "sha256": "980add06395e718e4f3755eddc93754c185e5901e8d1a1d268d4260393e93097"
           },
           "out/jak3/fr3/ldmpckgn.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "c0b535c05249b7a0bef96e3f2ffed193731bdeffa7e13f9e7b4ba8d80e588808"
+            "sha256": "18fd27a7e4308edb5a3aed5e5c816741d9fea6b21a8198d7d899bb4a4d37a7c8"
           },
           "out/jak3/fr3/desoasis.fr3": {
             "firstModel": "ashelin-highres-lod0",
-            "sha256": "af923e8d10dabcdae7b8e76ce7ec50c2d071552711abb852740f0eacb8ecbde8"
+            "sha256": "6e4fcc021f5ea682fa7857dd2465fd0fb3d42361a1ed450ce1ecc3ae1c38bdde"
           },
           "out/jak3/fr3/lsig.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "9125e4fc68dc923419c064c0657475912c55dcc40e5c7b7d7225c28f32b76866"
+            "sha256": "24c2ecca9b4d1448fac67d097c3c3d115b7a4a47ebb156d81b3d15dea2d9b6f2"
           },
           "out/jak3/fr3/ltowerb.fr3": {
             "firstModel": "errol-lod0",
-            "sha256": "3ff7bd781997227c802a7d094a82e63d7d7bcfa800d0f7d87b5c6f9b7fce77a0"
+            "sha256": "a9880970c318ce16234c50030a4ad2744fc5bc693a80e3df2f3159510ff2a564"
           },
           "out/jak3/fr3/wascast.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "78ed92dc86934bf0c7565e9e49a32b5e50730caa2d981792a4bd29a1821e01eb"
+            "sha256": "503d414f9aa442d271afcfc44cb7bde61a9140ac686316e395184adc07eb6bc5"
           },
           "out/jak3/fr3/ljkdmpk.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "b32a846708d1170d4bf64766a5ce9f8283eb7de844491c7fa9a3783fe31dc1c4"
+            "sha256": "f522bd6ebeb99f15ebe7323f1c652e26ea049ea960dbd4d46e9b4346e09bf886"
           },
           "out/jak3/fr3/lashelin.fr3": {
             "firstModel": "ashelin-highres-lod0",
-            "sha256": "04bb8efda83ec31b387f3c9da547d7ee2415483fd43274ad96672344e803a28a"
+            "sha256": "faac325a357f81f7972a7ef752145ee49f65317ea91928a501e1c66f0f6c92da"
           },
           "out/jak3/fr3/freecast.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "d8a2afed9a2cf279318061ee35d6233d5228c0fc4a9ebcfcd3a59ccc28d14d7e"
+            "sha256": "2dca10f3c4a907215c8241a537d48d4ee585e94b8daa16808e3712569e8af426"
           },
           "out/jak3/fr3/ctypesa.fr3": {
             "firstModel": "crimson-guard-lod0",
-            "sha256": "b39a756efeec2ec1e1f10233857d6457e6cb105b5f4810c2954e88b1a93dd3ca"
+            "sha256": "3c5de02eba0ed46f94d0eaedf9a5de8f69f586d3c00fc18c6939e3c7963b94b9"
           },
           "out/jak3/fr3/museum.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "ce70976f02458b8d30177b3802c37aa39977f29b2eb96935faa6c7820ede20b6"
+            "sha256": "e1c3e32ef5ebc422aaaccf8e086f24d5e2ed327be6575dce1718341935758357"
           },
           "out/jak3/fr3/oasiscst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "728bc01bba6012bad4adb82252a0318cc81ba5beaf3d972be31789986be0bb54"
+            "sha256": "a4d3a039dea78514a8b6099e711d4915a0abe10dad16d78548bc9ebc461d87d3"
           },
           "out/jak3/fr3/loutro2.fr3": {
             "firstModel": "ottsel-daxpants-lod0",
-            "sha256": "5eccb38c56fd0a81abb7307b329ab4275ffb885ffeac2e406f58dadfa94bf710"
+            "sha256": "7b82c9197a1d744e262fbb95e555d9afa46d954cd7a9aeb51f427abf6f3efabf"
           },
           "out/jak3/fr3/lpattack.fr3": {
             "firstModel": "dp-bipedal-lod0",
-            "sha256": "637c21b99c3a577c65f0667dd70621456dfe0e66423e873f00e88a06de569a62"
+            "sha256": "85768f4ace0df0ab136bb7b1d425f247ecebf92b176d354f70819349608c6b21"
           },
           "out/jak3/fr3/ldamklev.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "6002b6134bcdc5ae8af2383a710e9e74babb760a6dd0fd10e6bdc0d1a8c0b5ed"
+            "sha256": "a56d557e0a37dff46fadd6e072192cb7c59ee5a28427994848183ac2fe6ad5d9"
           },
           "out/jak3/fr3/lnstcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "05abb980bd95d93aedd84d28013ad29c21d887017c1906818b411d6b520b35b2"
+            "sha256": "acc41298ea6821d37da827e6f6ff038f3c775dd7976075e713bb6fbd88ad9bbb"
           },
           "out/jak3/fr3/towercst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "3cfaef3e0810785176c40ed9f4b0cf1603a81169f76f26733b0c76c8372f5f5b"
+            "sha256": "180fb64a1edef796c1b593860f829b4129a090a309244521e8c2e8675a50409b"
           },
           "out/jak3/fr3/ldampeck.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "3505eb9ab36ee429976afee35dbb5c444784d23794b114b3e4ee43b0ff940897"
+            "sha256": "2a3a7ea7986e9bad36bcf9babcdbe229c8c220d9c49cbef978f0f7c275c58f78"
           },
           "out/jak3/fr3/forestb.fr3": {
             "firstModel": "crimson-guard-lod0",
-            "sha256": "4e927287a8f63334fc1d925a8b936dc06fb1723f44d84686da211c17449bd4a0"
+            "sha256": "0e852ced0a8159ef328e30400e87dbe871c11f6166dfda9a79b661ef69fe8c35"
           },
           "out/jak3/fr3/desertb.fr3": {
             "firstModel": "wascity-airlock-lod0",
-            "sha256": "5eef674ad5ebe5e55b2432fe4acc91f0efccd7fd712d39b7baf311c13b953ed2"
+            "sha256": "4668ea35102063ec38baf68de054b1a332d1fb776baf80d9efe6fd2f2085cd59"
           },
           "out/jak3/fr3/outrocst.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "1ecc914531be0d3e39e6c6884c33678d5defc17574f8d7572bda66e031027b08"
+            "sha256": "a9a65fe1e113d0c84bebbb95fc24c89e4625a98d1fca505734c3592e6f24ed04"
           },
           "out/jak3/fr3/arenacst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "466fe20d036a7364a4be0fa35ac21bf2c2af23c415623d2a1239e82da2fbdf17"
+            "sha256": "4260ad9cd579eefcfd78a82e404c0e3c6c994597b6a2f95289d3ab49845d9164"
           },
           "out/jak3/fr3/ljkcdmkl.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "d4273bf67b07b468694e64eadb2f0e2985ce9ec0ea4ccb6611f100b1fcb69211"
+            "sha256": "9e86d8bfdc585866a7e0d63fa8dbf69aad9a84bd75ffd9e6f5ee8212b1705a25"
           },
           "out/jak3/fr3/lwassig.fr3": {
             "firstModel": "sig-rider-lod0",
-            "sha256": "e0d7c6868ba69b0e28e5b1f0e7de90954a098d4484a1ea74b5ad20affd9426c7"
+            "sha256": "e8c7a6683ba2432285209aea2084bb8356ff1089c1d43d562b5c80c9de5575ec"
           },
           "out/jak3/fr3/introcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "299cb5eb8a3631151177c6d8751b57238acdcfe34f23de959ce0e7c38cc5d666"
+            "sha256": "dc80962242672dfe12abb567a1802783f82f049fbbd6ac34c190081967f959d5"
           },
           "out/jak3/fr3/ctyport.fr3": {
             "firstModel": "com-airlock-outer-lod0",
-            "sha256": "b7950285dbfaacf0b577ea82c008087ec303506ffec2ba7a09696491350af57a"
+            "sha256": "16f36b21b8af4c3075fd04379653fb6cb062c280fcf5579998cbb63afbb4acf6"
           },
           "out/jak3/fr3/lblowcst.fr3": {
             "firstModel": "bt-torn-lod0",
-            "sha256": "f0cc4000be0cf9b05847871b7183d09af59d3bdff06c7592e221e4f8437b6d10"
+            "sha256": "b89d4a7896bfdc5f73bbf938cccc9efc23297f81eb44b3c36ec39ea42108af28"
           },
           "out/jak3/fr3/ltornjnx.fr3": {
             "firstModel": "torn-highres-lod0",
-            "sha256": "57caa7ecb75818bfa082c4ccad272395e37c3ae06a9f4826dd18c27a5a8761df"
+            "sha256": "2fb1a9e2b5e97aa577e1b87b0e487c4e15921f9e14aa303f5473eb6a09196b99"
           },
           "out/jak3/fr3/ldamsig.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "4004e72fbc6a16feba08c55b871c393008bd138f8be1fb600076f7adfd5a689f"
+            "sha256": "4ef27fec006c5fdbd204e1e40b0d6ce0d32df0fb29907ac342cb4b9c9be086a0"
           },
           "out/jak3/fr3/ljinx.fr3": {
             "firstModel": "jinx-lod0",
-            "sha256": "d614307d5bfd7b7d714f85136fa59d5f1b7ed1b87cb4a81c2af5393d24d0fbe2"
+            "sha256": "21889ebf974addac9224a07ff254f5dba4b9fadf9bef02cb692795bcdb6162fb"
           },
           "out/jak3/fr3/gridcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "d37fcf6f630f8b433833a27dcde77db56a873ae633eefb27a73245a837263134"
+            "sha256": "56937b9f255f96a2a8c8b5afcdddbc59f171cbd95441684fabe3bd5e96e989bc"
           },
           "out/jak3/fr3/ldesgcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "4f0b79df478a11ef0c9d27e5f2878800a668f27ccad41c1c24a7fb4de511256f"
+            "sha256": "4a96c28dbce9d1e1d8b8cb0cdf0de5216bf8df083f2d1ff539bd030d7345a7ba"
           },
           "out/jak3/fr3/rubblea.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "f5234927d499345196bfd8817ac9e76aaf2217ca9dbaf25a111f7befced16f10"
+            "sha256": "75cfa7f651684475f7fe2fadc159483f108bf4d38f691b9409b9fe737ce902ec"
           },
           "out/jak3/fr3/ldampksm.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "6f9cd23857edc9fcc84017c912cdceff9bd78896c5496725d7dc261f49238414"
+            "sha256": "96f1bf65bb5fff3d23ade66ab5fa62d253a0bf698585f0b4935327ea27d4fb77"
           },
           "out/jak3/fr3/desliz.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "d93d6d8a83e12fce4ad8af7031e056c2135305cd1d0feaf98aeab724b68aa82e"
+            "sha256": "455236773b5d41b138bec7c6b0a7e9301c8881b887a38ba2d186c5ad45d069c2"
           },
           "out/jak3/fr3/destrack.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "3e1999ee8af2d3411446a10ac08c675721d03c237e2f1ec70f7b19cf54324ac7"
+            "sha256": "f1247b8a3158881a851bf7cfcf1bd9930bc561ce80ed29f1526f679e450e3f88"
           },
           "out/jak3/fr3/citycast.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "1549b97ee4e99a22937edc363bdb61686ed9f4a6050116b4e2250b1ee28b8126"
+            "sha256": "a688d72c72e180299b3ab1b30c507c9874ec0c96312d8a4cb9502205f72897c6"
           },
           "out/jak3/fr3/desboss2.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "528da207775c1d81a0f5f6017ee49d01a2f16d4c65416394968d095bbf3512b6"
+            "sha256": "eb0372a1a04c72e359b7bf355181f46a1b1f89db73c96ed9dcd56d9096c09486"
           },
           "out/jak3/fr3/factoryd.fr3": {
             "firstModel": "kg-grunt-lod0",
-            "sha256": "aa971ea2d719f18fba11759fa2d9be26e57c52707df76f3b5254b0a3eb1a240a"
+            "sha256": "7f04f0cd36e2504ba6973697facf5722d82f3418499ab264fc56b154b94a04b6"
           },
           "out/jak3/fr3/ltorn.fr3": {
             "firstModel": "torn-highres-lod0",
-            "sha256": "6cb1383f78edcf01bdcb3bb62d342250d0f7050216cc63d780d9bb53675ef08f"
+            "sha256": "39ef5518d659738769e9d92676a1ad4fe9951694bdf394136195b7c08e2c75a0"
           },
           "out/jak3/fr3/mhctycst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "4348c66ef92de9864e71bdeaf6ff5d7453adceabd86207b0c7494a096d260367"
+            "sha256": "8000fd9a36a40b2609b3e9afe80e4063a5c5002a030ee8e8711030dc60f7ba71"
           }
         }
       },
       "SCUS-97330": {
         "elfHash": 4975852519304227343,
         "defaultTerritory": 0,
-        "validation": "Official v0.3.9 Linux x64 original input extraction and required native archive compile passed; cinematic conversion and in-game behavior are not validated",
+        "validation": "Native archives are checked against a local build with the pinned v0.4.2 tools.",
         "inputs": {
-          "out/jak3/iso/GAME.CGO": "8040afaaef11f0ec3d066646b92fd3922e93d7e42808ebe2d7d760c0fced8564",
-          "out/jak3/iso/LPATK.DGO": "0e58d73ec621c09a1ad321fc1841cececf06f0f069ff1b18ae37f76fe7da77b9",
+          "out/jak3/iso/GAME.CGO": "verify-native-rebuild",
+          "out/jak3/iso/LPATK.DGO": "verify-native-rebuild",
           "iso_data/jak3/buildinfo.json": "ef05d94407f6b35fc77403950556f043a8f6f148921e7a862ab773e0659f0e31"
         },
         "fr3Inputs": {
           "out/jak3/fr3/GAME.fr3": {
             "firstModel": "collectables-bomb-blast-lod0",
-            "sha256": "ce2c117351e5d5347f77b59c6d4546a6571d22e7d188fb904a358f2abefe1202"
+            "sha256": "02ee87624e44d1a62998b6cbcf350dff8fcd2067b7954c82accdba872d21f59d"
           },
           "out/jak3/fr3/waspala.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "7efb51adeac55951d7f7bfb85a4e2cd59663e2d3e1d41cd968010a7c6d565004"
+            "sha256": "b417696684eea45fd5cefa1014a6c65909cf87d3328f15623d4816918af167b7"
           },
           "out/jak3/fr3/lsigklv.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "b33df1f5255906c6e4c912e832460f04348acaa50c4eada8c501e109d1e10531"
+            "sha256": "03fed093a73d873a8c7f61470e87d3ccb5a1558579496f3d35a407d67e0e8bb2"
           },
           "out/jak3/fr3/rublcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "8f5dc28626b9ea44cf1ebea8eaeefd5601fa2f77e8c508af10a89c97a2784a69"
+            "sha256": "4fd0583126cbeb11fbcca4072508e98588a525fe0a6331ff8eeb49dcdf14dafd"
           },
           "out/jak3/fr3/museum2.fr3": {
             "firstModel": "errol-lod0",
-            "sha256": "85a61b0fb36be1963a61ce89fd43339b089697ee7636a7b813ab0271bc625f58"
+            "sha256": "7cd951b0d9b526fbe2bd85e28307255ac916fbe730795cce0f85ecd76edea3cc"
           },
           "out/jak3/fr3/ltnjxhip.fr3": {
             "firstModel": "torn-highres-lod0",
-            "sha256": "9ada106d0bee1f95d132a2ed99c07fa902a20dd707be0a73eb6ba996c6d0bfa7"
+            "sha256": "95512fd373142e5f9c6b9ae8c5de175711d24d868667a509576cecd6b446e5da"
           },
           "out/jak3/fr3/lsigjakc.fr3": {
             "firstModel": "jakc-highres-lod0",
-            "sha256": "cd40e74783dc4e93da9305b2d989604a02c40300d6fed1edd225c340a91e1946"
+            "sha256": "2629555644182f9362c72d5c01d30bfce107ab6e0e3ced4ee8ec34713f6318e6"
           },
           "out/jak3/fr3/deshunt.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "6f6283395cf55dc25279b860083210cda2b4094ec107a9bc7a8dcbdf853f364c"
+            "sha256": "11b057c35ac1e2910414436d2a546c5cfaf6642d6fe3f4554b3b03141d1ba022"
           },
           "out/jak3/fr3/ljaksig.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "40f771e09006642cee77a6d5a02c30cc9d5787e9ce1d7f6b483303fe1e7aa0d2"
+            "sha256": "8fd9e0e9e34a1cf7068cd7a7c37b71b339d1887643f22442217de9c285754521"
           },
           "out/jak3/fr3/desbcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "3709019e12e2259ecf574072770f07a78afc0fb9ad4e32da0002a2de059d2da9"
+            "sha256": "980add06395e718e4f3755eddc93754c185e5901e8d1a1d268d4260393e93097"
           },
           "out/jak3/fr3/ldmpckgn.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "c0b535c05249b7a0bef96e3f2ffed193731bdeffa7e13f9e7b4ba8d80e588808"
+            "sha256": "18fd27a7e4308edb5a3aed5e5c816741d9fea6b21a8198d7d899bb4a4d37a7c8"
           },
           "out/jak3/fr3/desoasis.fr3": {
             "firstModel": "ashelin-highres-lod0",
-            "sha256": "af923e8d10dabcdae7b8e76ce7ec50c2d071552711abb852740f0eacb8ecbde8"
+            "sha256": "6e4fcc021f5ea682fa7857dd2465fd0fb3d42361a1ed450ce1ecc3ae1c38bdde"
           },
           "out/jak3/fr3/lsig.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "9125e4fc68dc923419c064c0657475912c55dcc40e5c7b7d7225c28f32b76866"
+            "sha256": "24c2ecca9b4d1448fac67d097c3c3d115b7a4a47ebb156d81b3d15dea2d9b6f2"
           },
           "out/jak3/fr3/ltowerb.fr3": {
             "firstModel": "errol-lod0",
-            "sha256": "3ff7bd781997227c802a7d094a82e63d7d7bcfa800d0f7d87b5c6f9b7fce77a0"
+            "sha256": "a9880970c318ce16234c50030a4ad2744fc5bc693a80e3df2f3159510ff2a564"
           },
           "out/jak3/fr3/wascast.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "78ed92dc86934bf0c7565e9e49a32b5e50730caa2d981792a4bd29a1821e01eb"
+            "sha256": "503d414f9aa442d271afcfc44cb7bde61a9140ac686316e395184adc07eb6bc5"
           },
           "out/jak3/fr3/ljkdmpk.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "b32a846708d1170d4bf64766a5ce9f8283eb7de844491c7fa9a3783fe31dc1c4"
+            "sha256": "f522bd6ebeb99f15ebe7323f1c652e26ea049ea960dbd4d46e9b4346e09bf886"
           },
           "out/jak3/fr3/lashelin.fr3": {
             "firstModel": "ashelin-highres-lod0",
-            "sha256": "04bb8efda83ec31b387f3c9da547d7ee2415483fd43274ad96672344e803a28a"
+            "sha256": "faac325a357f81f7972a7ef752145ee49f65317ea91928a501e1c66f0f6c92da"
           },
           "out/jak3/fr3/freecast.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "d8a2afed9a2cf279318061ee35d6233d5228c0fc4a9ebcfcd3a59ccc28d14d7e"
+            "sha256": "2dca10f3c4a907215c8241a537d48d4ee585e94b8daa16808e3712569e8af426"
           },
           "out/jak3/fr3/ctypesa.fr3": {
             "firstModel": "crimson-guard-lod0",
-            "sha256": "b39a756efeec2ec1e1f10233857d6457e6cb105b5f4810c2954e88b1a93dd3ca"
+            "sha256": "3c5de02eba0ed46f94d0eaedf9a5de8f69f586d3c00fc18c6939e3c7963b94b9"
           },
           "out/jak3/fr3/museum.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "ce70976f02458b8d30177b3802c37aa39977f29b2eb96935faa6c7820ede20b6"
+            "sha256": "e1c3e32ef5ebc422aaaccf8e086f24d5e2ed327be6575dce1718341935758357"
           },
           "out/jak3/fr3/oasiscst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "728bc01bba6012bad4adb82252a0318cc81ba5beaf3d972be31789986be0bb54"
+            "sha256": "a4d3a039dea78514a8b6099e711d4915a0abe10dad16d78548bc9ebc461d87d3"
           },
           "out/jak3/fr3/loutro2.fr3": {
             "firstModel": "ottsel-daxpants-lod0",
-            "sha256": "5eccb38c56fd0a81abb7307b329ab4275ffb885ffeac2e406f58dadfa94bf710"
+            "sha256": "7b82c9197a1d744e262fbb95e555d9afa46d954cd7a9aeb51f427abf6f3efabf"
           },
           "out/jak3/fr3/lpattack.fr3": {
             "firstModel": "dp-bipedal-lod0",
-            "sha256": "637c21b99c3a577c65f0667dd70621456dfe0e66423e873f00e88a06de569a62"
+            "sha256": "85768f4ace0df0ab136bb7b1d425f247ecebf92b176d354f70819349608c6b21"
           },
           "out/jak3/fr3/ldamklev.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "6002b6134bcdc5ae8af2383a710e9e74babb760a6dd0fd10e6bdc0d1a8c0b5ed"
+            "sha256": "a56d557e0a37dff46fadd6e072192cb7c59ee5a28427994848183ac2fe6ad5d9"
           },
           "out/jak3/fr3/lnstcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "05abb980bd95d93aedd84d28013ad29c21d887017c1906818b411d6b520b35b2"
+            "sha256": "acc41298ea6821d37da827e6f6ff038f3c775dd7976075e713bb6fbd88ad9bbb"
           },
           "out/jak3/fr3/towercst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "3cfaef3e0810785176c40ed9f4b0cf1603a81169f76f26733b0c76c8372f5f5b"
+            "sha256": "180fb64a1edef796c1b593860f829b4129a090a309244521e8c2e8675a50409b"
           },
           "out/jak3/fr3/ldampeck.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "3505eb9ab36ee429976afee35dbb5c444784d23794b114b3e4ee43b0ff940897"
+            "sha256": "2a3a7ea7986e9bad36bcf9babcdbe229c8c220d9c49cbef978f0f7c275c58f78"
           },
           "out/jak3/fr3/forestb.fr3": {
             "firstModel": "crimson-guard-lod0",
-            "sha256": "4e927287a8f63334fc1d925a8b936dc06fb1723f44d84686da211c17449bd4a0"
+            "sha256": "0e852ced0a8159ef328e30400e87dbe871c11f6166dfda9a79b661ef69fe8c35"
           },
           "out/jak3/fr3/desertb.fr3": {
             "firstModel": "wascity-airlock-lod0",
-            "sha256": "5eef674ad5ebe5e55b2432fe4acc91f0efccd7fd712d39b7baf311c13b953ed2"
+            "sha256": "4668ea35102063ec38baf68de054b1a332d1fb776baf80d9efe6fd2f2085cd59"
           },
           "out/jak3/fr3/outrocst.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "1ecc914531be0d3e39e6c6884c33678d5defc17574f8d7572bda66e031027b08"
+            "sha256": "a9a65fe1e113d0c84bebbb95fc24c89e4625a98d1fca505734c3592e6f24ed04"
           },
           "out/jak3/fr3/arenacst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "466fe20d036a7364a4be0fa35ac21bf2c2af23c415623d2a1239e82da2fbdf17"
+            "sha256": "4260ad9cd579eefcfd78a82e404c0e3c6c994597b6a2f95289d3ab49845d9164"
           },
           "out/jak3/fr3/ljkcdmkl.fr3": {
             "firstModel": "kleever-highres-lod0",
-            "sha256": "d4273bf67b07b468694e64eadb2f0e2985ce9ec0ea4ccb6611f100b1fcb69211"
+            "sha256": "9e86d8bfdc585866a7e0d63fa8dbf69aad9a84bd75ffd9e6f5ee8212b1705a25"
           },
           "out/jak3/fr3/lwassig.fr3": {
             "firstModel": "sig-rider-lod0",
-            "sha256": "e0d7c6868ba69b0e28e5b1f0e7de90954a098d4484a1ea74b5ad20affd9426c7"
+            "sha256": "e8c7a6683ba2432285209aea2084bb8356ff1089c1d43d562b5c80c9de5575ec"
           },
           "out/jak3/fr3/introcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "299cb5eb8a3631151177c6d8751b57238acdcfe34f23de959ce0e7c38cc5d666"
+            "sha256": "dc80962242672dfe12abb567a1802783f82f049fbbd6ac34c190081967f959d5"
           },
           "out/jak3/fr3/ctyport.fr3": {
             "firstModel": "com-airlock-outer-lod0",
-            "sha256": "b7950285dbfaacf0b577ea82c008087ec303506ffec2ba7a09696491350af57a"
+            "sha256": "16f36b21b8af4c3075fd04379653fb6cb062c280fcf5579998cbb63afbb4acf6"
           },
           "out/jak3/fr3/lblowcst.fr3": {
             "firstModel": "bt-torn-lod0",
-            "sha256": "f0cc4000be0cf9b05847871b7183d09af59d3bdff06c7592e221e4f8437b6d10"
+            "sha256": "b89d4a7896bfdc5f73bbf938cccc9efc23297f81eb44b3c36ec39ea42108af28"
           },
           "out/jak3/fr3/ltornjnx.fr3": {
             "firstModel": "torn-highres-lod0",
-            "sha256": "57caa7ecb75818bfa082c4ccad272395e37c3ae06a9f4826dd18c27a5a8761df"
+            "sha256": "2fb1a9e2b5e97aa577e1b87b0e487c4e15921f9e14aa303f5473eb6a09196b99"
           },
           "out/jak3/fr3/ldamsig.fr3": {
             "firstModel": "sig-highres-lod0",
-            "sha256": "4004e72fbc6a16feba08c55b871c393008bd138f8be1fb600076f7adfd5a689f"
+            "sha256": "4ef27fec006c5fdbd204e1e40b0d6ce0d32df0fb29907ac342cb4b9c9be086a0"
           },
           "out/jak3/fr3/ljinx.fr3": {
             "firstModel": "jinx-lod0",
-            "sha256": "d614307d5bfd7b7d714f85136fa59d5f1b7ed1b87cb4a81c2af5393d24d0fbe2"
+            "sha256": "21889ebf974addac9224a07ff254f5dba4b9fadf9bef02cb692795bcdb6162fb"
           },
           "out/jak3/fr3/gridcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "d37fcf6f630f8b433833a27dcde77db56a873ae633eefb27a73245a837263134"
+            "sha256": "56937b9f255f96a2a8c8b5afcdddbc59f171cbd95441684fabe3bd5e96e989bc"
           },
           "out/jak3/fr3/ldesgcst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "4f0b79df478a11ef0c9d27e5f2878800a668f27ccad41c1c24a7fb4de511256f"
+            "sha256": "4a96c28dbce9d1e1d8b8cb0cdf0de5216bf8df083f2d1ff539bd030d7345a7ba"
           },
           "out/jak3/fr3/rubblea.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "f5234927d499345196bfd8817ac9e76aaf2217ca9dbaf25a111f7befced16f10"
+            "sha256": "75cfa7f651684475f7fe2fadc159483f108bf4d38f691b9409b9fe737ce902ec"
           },
           "out/jak3/fr3/ldampksm.fr3": {
             "firstModel": "pecker-highres-lod0",
-            "sha256": "6f9cd23857edc9fcc84017c912cdceff9bd78896c5496725d7dc261f49238414"
+            "sha256": "96f1bf65bb5fff3d23ade66ab5fa62d253a0bf698585f0b4935327ea27d4fb77"
           },
           "out/jak3/fr3/desliz.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "d93d6d8a83e12fce4ad8af7031e056c2135305cd1d0feaf98aeab724b68aa82e"
+            "sha256": "455236773b5d41b138bec7c6b0a7e9301c8881b887a38ba2d186c5ad45d069c2"
           },
           "out/jak3/fr3/destrack.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "3e1999ee8af2d3411446a10ac08c675721d03c237e2f1ec70f7b19cf54324ac7"
+            "sha256": "f1247b8a3158881a851bf7cfcf1bd9930bc561ce80ed29f1526f679e450e3f88"
           },
           "out/jak3/fr3/citycast.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "1549b97ee4e99a22937edc363bdb61686ed9f4a6050116b4e2250b1ee28b8126"
+            "sha256": "a688d72c72e180299b3ab1b30c507c9874ec0c96312d8a4cb9502205f72897c6"
           },
           "out/jak3/fr3/desboss2.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "528da207775c1d81a0f5f6017ee49d01a2f16d4c65416394968d095bbf3512b6"
+            "sha256": "eb0372a1a04c72e359b7bf355181f46a1b1f89db73c96ed9dcd56d9096c09486"
           },
           "out/jak3/fr3/factoryd.fr3": {
             "firstModel": "kg-grunt-lod0",
-            "sha256": "aa971ea2d719f18fba11759fa2d9be26e57c52707df76f3b5254b0a3eb1a240a"
+            "sha256": "7f04f0cd36e2504ba6973697facf5722d82f3418499ab264fc56b154b94a04b6"
           },
           "out/jak3/fr3/ltorn.fr3": {
             "firstModel": "torn-highres-lod0",
-            "sha256": "6cb1383f78edcf01bdcb3bb62d342250d0f7050216cc63d780d9bb53675ef08f"
+            "sha256": "39ef5518d659738769e9d92676a1ad4fe9951694bdf394136195b7c08e2c75a0"
           },
           "out/jak3/fr3/mhctycst.fr3": {
             "firstModel": "daxter-highres-lod0",
-            "sha256": "4348c66ef92de9864e71bdeaf6ff5d7453adceabd86207b0c7494a096d260367"
+            "sha256": "8000fd9a36a40b2609b3e9afe80e4063a5c5002a030ee8e8711030dc60f7ba71"
           }
         }
       }

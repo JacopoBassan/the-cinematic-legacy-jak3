@@ -22,7 +22,8 @@ def patch_blend_metadata(source):
         '''        (qwc-total 0)
         (cinematic-replacement?''',
         '''        (qwc-total 0)
-        (cinematic-color-meta? (string= (-> dc mgeo name) "jakb-c-lod0"))
+        (cinematic-color-meta? (or (string= (-> dc mgeo name) "jakb-c-lod0")
+                                   (string= (-> dc mgeo name) "jakb-normal-lod0")))
         (cinematic-color-meta-slot (the-as (pointer pointer) 0))
         (cinematic-replacement?''')
     source = replace_once(source,
@@ -52,6 +53,9 @@ def patch_blend_metadata(source):
                    (type? (-> dc process) target))
           (set! (-> metadata 1) (-> (the-as target (-> dc process)) darkjak-interp)))
         (set! (-> metadata 2) {MAGIC2})
+        (when (and *cinematic-dark-eye-mesh?* (= (-> dc process) *target*)
+                   (string= (-> dc mgeo name) "jakb-normal-lod0"))
+          (set! (-> metadata 3) 1.0))
         (set! (-> cinematic-color-meta-slot) dma-buf)
         (&+! dma-buf 112)
         (+! qwc-total 7)))
@@ -76,12 +80,16 @@ def patch_foreground(source, replacement):
     path = '(-> dc mgeo name)'
     anchor = f'(charp<-string (the (pointer uint8) (&-> data-ptr 0)) {path})'
     name = render_name(path, '(-> dc process)', replacement)
-    return replace_once(source, anchor, f'(charp<-string (the (pointer uint8) (&-> data-ptr 0)) {name})')
+    # GOAL submits the body before update-eyes. Refresh the name on the
+    # first and last Dark frame while the target has its current blend.
+    return replace_once(source, anchor, f'''(when (and cinematic-color-meta? *target* (= (-> dc process) *target*))
+        (set! *cinematic-dark-eye-mesh?* (> (-> *target* darkjak-interp) 0.0)))
+      (charp<-string (the (pointer uint8) (&-> data-ptr 0)) {name})''')
 
 
 def patch_eye(source, replacement):
-    # Snapshot before eye upload. The render pass must use the same name even
-    # when the game advances the transformation before it submits the body.
+    # Eye animation also runs when the body is culled. Use the same
+    # current-frame threshold as the target draw.
     anchor = '(defun update-eyes ()'
     source = replace_once(source, anchor, f'''(define-extern *cinematic-dark-eye-mesh?* symbol)
 {anchor}
@@ -95,14 +103,30 @@ def patch_eye(source, replacement):
 def patch_shader(source, colors):
     if sha256(source).hexdigest() != MERC_SHADER_SHA256:
         raise ValueError('Original OpenGOAL Merc shader changed')
-    if not colors or len(colors) > 255:
+    if not colors or len(colors) >= 254:
         raise ValueError('Invalid Dark Jak transition palette')
     source = source.decode('utf-8')
     source = replace_once(source, 'layout (location = 5) in uvec3 mats;',
                           'layout (location = 5) in uvec4 mats;')
     original_colors = ', '.join('vec3(' + ', '.join(str(int(value)) + '.0' for value in rgb) + ')'
                                 for rgb in colors)
+    source = replace_once(source, '  vtx_st = st_in;', f'''  vtx_st = st_in;
+  if (mats.w == 255u) {{
+    vec4 meta = bones[{METADATA_INDEX}].X[0];
+    if (meta.x == {MAGIC} && meta.z == {MAGIC2} && meta.w == 1.0) {{
+      float step_id = floor(clamp(meta.y, 0.0, 1.0) * 15.0 + 0.5);
+      vtx_st.y = (step_id + 0.25 + 0.5 * st_in.y) / 16.0;
+    }}
+  }}''')
     return replace_once(source, '  vtx_color = rgba * light_color;', f'''  vec4 model_color = rgba;
+  if (mats.w == 254u) {{
+    vec4 meta = bones[{METADATA_INDEX}].X[0];
+    if (meta.x == {MAGIC} && meta.z == {MAGIC2} && meta.w == 1.0) {{
+      // The authored Dark brow colors use the highest regular color channel.
+      vec3 silver = vec3(max(max(rgba.r, rgba.g), rgba.b));
+      model_color.rgb = mix(rgba.rgb, silver, clamp(meta.y, 0.0, 1.0));
+    }}
+  }}
   // The Dark mesh retains its cutscene colors. During the transformation,
   // hair and facial hair use the same blend fraction as the native textures.
   if (mats.w > 0u && mats.w <= {len(colors)}u) {{

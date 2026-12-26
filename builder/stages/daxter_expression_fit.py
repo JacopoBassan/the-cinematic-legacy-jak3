@@ -122,14 +122,57 @@ def fit_tall_eyes(native_eyes, native_accessor, primitives, accessor, deformatio
                 horizontal += influence*brow*(x_travel-horizontal)
 
 
+def open_contour(primitive, accessor):
+    """Return one index per open edge vertex after welding material seams."""
+    points = accessor(primitive['attributes']['POSITION'])
+    used, indices = np.unique(accessor(primitive['indices']), return_inverse=True)
+    _, first, welded = np.unique(points[used].round(6), axis=0,
+                                 return_index=True, return_inverse=True)
+    triangles = np.sort(welded[indices].reshape(-1, 3), axis=1)
+    triangles = triangles[np.all(np.diff(triangles, axis=1) > 0, axis=1)]
+    edges = np.concatenate([triangles[:, [0, 1]], triangles[:, [1, 2]], triangles[:, [0, 2]]])
+    edges, counts = np.unique(edges, axis=0, return_counts=True)
+    return used[first[np.unique(edges[counts == 1])]]
+
+
 def compress_closed_caps(primitives, accessor, deformations, channel, weight, fraction):
     """Reduce the exposed white to the native squint without changing eye UVs."""
+    fur = primitives[6]
+    border = open_contour(fur, accessor)
+    skin = accessor(fur['attributes']['POSITION'])
+    lid = deformations[6][0][channel]
     for part in (13, 14):
         primitive = primitives[part]
         used = np.unique(accessor(primitive['indices']))
         motion = deformations[part][0][channel]
-        y = accessor(primitive['attributes']['POSITION'])[used, 1] + weight*motion[used, 1]
+        points = accessor(primitive['attributes']['POSITION'])
+        y = points[used, 1] + weight*motion[used, 1]
         motion[used, 1] -= fraction*(y-y.mean())/weight
+
+        # Channel 6 pulls the cap back and lifts its lower edge during gun
+        # poses, while the lower eyelid barely moves. Share the adjacent
+        # rim's displacement at the perimeter and fade to the existing
+        # compressed shape at the pupil, preserving the neutral overlap.
+        edge = points[open_contour(primitive, accessor)]
+        distance = np.linalg.norm(skin[border, None]-edge, axis=2).min(axis=1)
+        rim = border[distance < .025]
+        if len(rim) != 22 or len(edge) != 24:
+            raise ValueError('Unexpected cinematic Daxter eye contour')
+        separation = np.sum((points[used, None]-skin[rim])**2, axis=2)
+        weights = 1/(separation + .005**2)**2
+        local = weights @ lid[rim] / weights.sum(axis=1)[:, None]
+        inset = np.linalg.norm(points[used, None]-edge, axis=2).min(axis=1)
+        motion[used] += (1-smoothstep(inset/.050))[:, None]*(local-motion[used])
+
+    # At the authored 9280 peak, the original setback hid the last slit
+    # of white. Close it with the descending upper fold so the cap can
+    # stay seated through the intermediate aiming and firing poses.
+    x, y, z = (skin + weight*lid).T
+    fold = smoothstep((-lid[:, 1]-.048)/.023)*smoothstep((1.146-y)/.032)
+    fold *= np.clip((abs(x)-.026)/.015, 0, 1)*np.clip((.140-abs(x))/.018, 0, 1)
+    fold *= np.clip((z-.035)/.036, 0, 1)
+    lid[:, 1] -= .0115*fold/weight
+
 
 def cap_midpoints(points, indices):
     """Sample the center of the eye silhouette at matching vertical fractions."""

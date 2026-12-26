@@ -11,6 +11,7 @@ import struct
 import subprocess
 import sys
 import platform_tools
+import native_archives
 
 ROOT = Path(__file__).resolve().parent
 
@@ -26,6 +27,11 @@ def require_hash(path,expected):
 
 
 FR3_DIRECTORY = Path('out/jak3/fr3')
+# The texture directory and all other non-code members match on both discs.
+STATIC_OBJECTS = {
+    'GAME.CGO': '03696e23bb18fb5885155cad6f2670ef1987cc887650ac58af1c048363801f9b',
+    'LPATK.DGO': 'a88a683f81397e8190b014e78161382c09609dfd4b3dd8942ad121349228b569',
+}
 
 
 def preflight(data, tools, config, *, allow_texture_pack=False):
@@ -55,7 +61,10 @@ def preflight(data, tools, config, *, allow_texture_pack=False):
     for name,expected in config['source'].items():
         require_hash(source/name,expected)
     for name,expected in config['inputs'].items():
-        require_hash(data/name,expected)
+        if expected == native_archives.REBUILD:
+            native_archives.verify_static(data, source, 'jak3', name, STATIC_OBJECTS)
+        else:
+            require_hash(data/name,expected)
     normalize_envmaps = config.get('platform') in ('macos-arm64', 'linux-x64')
     mismatches = {}
     can_check_pack = allow_texture_pack and has_replacements(replacement_folder(data, 'jak3'))
@@ -85,6 +94,7 @@ def regional_config(data, config):
         raise ValueError(f'Unsupported Jak 3 disc: {serial}. This package has not been validated for this revision.')
     profiles = config.get('regionalProfiles', {})
     result = dict(config)
+    result['game'] = 'jak3'
     if serial in profiles:
         profile = profiles[serial]
         if metadata[0].get('elf_hash') != profile['elfHash']:
@@ -122,7 +132,7 @@ def fr3_asset_hash(path,first_model,normalize_envmaps=False):
     import zstandard
     packed=path.read_bytes()
     raw=zstandard.ZstdDecompressor().decompress(packed[8:])
-    if len(raw)!=struct.unpack_from('<Q',packed)[0] or raw[:2]!=b'+\0' or raw[-2:]!=b'+\0':
+    if len(raw)!=struct.unpack_from('<Q',packed)[0] or raw[:2]!=b',\0' or raw[-2:]!=b',\0':
         raise ValueError('Unsupported FR3 format')
     cursor=2
     def number():
@@ -319,6 +329,8 @@ def build(data,tools,work,output,config):
     for folder,expected in config['sourceTrees'].items():
         if tree_hash(project/folder) != expected:
             raise ValueError('Copied source tree changed during build preparation')
+    native_code = native_archives.rebuild(data, project, tools, work, env, config,
+                                           config['defaultTerritory'], STATIC_OBJECTS, run)
     fr3 = data/FR3_DIRECTORY
     texture_pack_changes = {}
     if mismatches:
@@ -362,7 +374,10 @@ def build(data,tools,work,output,config):
     secret_donor = levels/'arenacst/jak-highres-lod0.glb'
     secret_destination = project/'custom_assets/jak3/merc_replacements'/secret_stock.name
     retarget(secret_stock, secret_donor, secret_destination,
-             donor_path=fr3/'arenacst.fr3', joint_aliases={'pantsLthigh':'hips'},
+             donor_path=fr3/'arenacst.fr3',
+             # The alternate's native Merc fragments never upload packStrapTop.
+             # Fold its small jacket weights into the torso, as in Jak II.
+             joint_aliases={'pantsLthigh':'hips', 'packStrapTop':'upper_body'},
              preserve_morph_targets=True, use_default_aliases=False)
     extract(data,tools,project,False,env,work/'08-secret-outfit-import.log',config)
     fitted_outfit = work/'prototype/GAME-secret-outfit.fr3'
@@ -457,10 +472,10 @@ def build(data,tools,work,output,config):
     for relative in relative_files:
         (output/relative).parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(work/'prototype/GAME-transformations.fr3',output/relative_files[0])
-    pack_code(data/'out/jak3/iso/GAME.CGO',{name:project/'out/jak3/obj'/f'{name}.o' for name in ('foreground','texture-anim','eye','process-drawable')},output/relative_files[1])
+    pack_code(native_code['GAME.CGO'],{name:project/'out/jak3/obj'/f'{name}.o' for name in ('foreground','texture-anim','eye','process-drawable')},output/relative_files[1])
     append_object(output/relative_files[1],project/'out/jak3/obj/cinematic-skirt.o',output/relative_files[1])
     append_object(output/relative_files[1],project/'out/jak3/obj/cinematic-eyes.o',output/relative_files[1],'cinematic-eyes')
-    pack_code(data/'out/jak3/iso/LPATK.DGO',{'king-rider':project/'out/jak3/obj/king-rider.o'},output/relative_files[2])
+    pack_code(native_code['LPATK.DGO'],{'king-rider':project/'out/jak3/obj/king-rider.o'},output/relative_files[2])
     shader_payload='data/'+shader_relative.as_posix()
     (output/shader_payload).parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(shader_path,output/shader_payload)
@@ -501,6 +516,7 @@ def build(data,tools,work,output,config):
     shutil.copy2(work/'npc-validation.json',output/'npc-validation.json')
     shutil.copy2(work/'air-validation.json',output/'air-validation.json')
     (output/'DO-NOT-PUBLISH.txt').write_text('This locally generated payload contains game assets from your installation. Distribute the asset-free builder source archive instead.\n')
+    native_archives.verify_unchanged(data, config)
     if preflight(data, tools, config, allow_texture_pack=True) != mismatches:
         raise ValueError('Active game graphics changed during installation. Retry the build.')
     temporary_manifest=output/'manifest.json.new'

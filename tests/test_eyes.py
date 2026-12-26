@@ -3,6 +3,7 @@ import struct
 import unittest
 import importlib.util
 from pathlib import Path
+from unittest.mock import patch
 
 _spec = importlib.util.spec_from_file_location('jak3_cinematic_eyes_under_test', Path(__file__).resolve().parents[1] / 'builder/cinematic_eyes.py')
 _module = importlib.util.module_from_spec(_spec)
@@ -42,6 +43,40 @@ class AutomaticBlinkBaselineTests(unittest.TestCase):
         for frame in (-1, 1 << 64, 1.5, True, None):
             with self.subTest(frame=frame), self.assertRaises(ValueError):
                 with_automatic_blink(frame)
+
+
+class EyeBindingTests(unittest.TestCase):
+    builder = Path(__file__).resolve().parents[1] / 'builder'
+
+    def test_complete_models_follow_their_eye_upload_page(self):
+        diff = (self.builder / 'patches/foreground.patch').read_text(encoding='utf-8')
+        added = '\n'.join(line[1:] for line in diff.splitlines() if line.startswith('+'))
+        clear = '(dotimes (i 7) (set! (-> use-flags i) 0))'
+        self.assertEqual(added.count(clear), 1)
+        mask, selection = added.split(clear)
+        self.assertIn('"jakb-c-lod0"', mask.splitlines()[-2])
+        self.assertIn('"daxter-lod0"', mask.splitlines()[-2])
+        self.assertTrue(selection.lstrip().startswith(
+            '(set! (-> use-flags (-> dc default-texture-page)) 1)'))
+
+    def test_dark_identity_is_current_before_both_name_writes(self):
+        spec = importlib.util.spec_from_file_location('binding_runtime', self.builder / 'dark_vertex_runtime.py')
+        runtime = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runtime)
+        draw = ('(defun pc-merc-draw-request ()\n'
+                '      (charp<-string (the (pointer uint8) (&-> data-ptr 0)) (-> dc mgeo name)))')
+        eyes = ('(defun update-eyes ()\n'
+                '  (set! *current-eye-merc-ctrl-name* (-> (the process-drawable v1-7) draw mgeo name)))')
+        with patch.object(runtime, 'patch_blend_metadata', lambda source: source):
+            body = runtime.patch_foreground(draw, 'test-dark')
+        upload = runtime.patch_eye(eyes, 'test-dark')
+        for code, write in [(body, '(charp<-string'), (upload, '(set! *current-eye-merc-ctrl-name*')]:
+            before, after = code.split(write)
+            self.assertIn('(set! *cinematic-dark-eye-mesh?*', before)
+            self.assertIn('(> (-> *target* darkjak-interp) 0.0)', before)
+            self.assertIn('*cinematic-dark-eye-mesh?*', after)
+            self.assertIn('"test-dark"', after)
+        self.assertIn('(and cinematic-color-meta? *target* (= (-> dc process) *target*))', body)
 
 
 if __name__ == '__main__':

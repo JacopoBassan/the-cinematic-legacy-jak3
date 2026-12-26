@@ -12,7 +12,7 @@ from dax_foreground import SOURCE_EFFECT as DAX_RUNTIME_EFFECTS
 assert DAX_GEOMETRY_EFFECTS==DAX_RUNTIME_EFFECTS
 report={}
 raw=decompress(BASE/'prototype/GAME-transformations.fr3');original=decompress(BASE/'prototype/GAME-baseline.fr3')
-assert struct.unpack_from('<H',raw)[0]==43
+assert struct.unpack_from('<H',raw)[0]==44
 tex,tex_end=textures(raw);_,ix,_,vb=buffers(raw,'jakb-c-lod0')
 oldtex,oldtex_end=textures(original);_,oldix,_,oldvb=buffers(original,'jakb-c-lod0')
 from collections import Counter

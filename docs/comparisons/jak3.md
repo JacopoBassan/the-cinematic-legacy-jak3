@@ -30,6 +30,18 @@ Original left, Cinematic right. In-game screenshots.
 
 ![Jak II secret outfit on the Jet-Board. Original left, Cinematic right.](jak3/expressions/jak-secret-jet-board.jpg)
 
+**Jak II secret outfit running in Spargus**
+
+![Jak II secret outfit running in Spargus. Original left, Cinematic right.](jak3/expressions/jak-secret-running.jpg)
+
+**Dark Jak in the Jak II secret outfit**
+
+![Dark Jak in the Jak II secret outfit. Original left, Cinematic right.](jak3/expressions/jak-secret-dark.jpg)
+
+**Blaster stance from behind**
+
+![Blaster stance from behind. Original left, Cinematic right.](jak3/expressions/jak-armed-band.jpg)
+
 ## Dark Jak
 
 **Front**
@@ -79,6 +91,10 @@ Original left, Cinematic right. In-game screenshots.
 **One-sided grin**
 
 ![One-sided grin. Original left, Cinematic right.](jak3/expressions/daxter-one-sided-grin.jpg)
+
+**Blaster aim**
+
+![Blaster aim. Original left, Cinematic right.](jak3/expressions/daxter-armed-aim.jpg)
 
 ## Damas
 

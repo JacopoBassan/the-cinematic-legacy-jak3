@@ -13,7 +13,7 @@ from fr3_models import BASE,DRAW,Reader,decompress,compress,model,serialize
 SOURCE_EFFECT=[10,17,1,13,13,15,5,4,2,16,16,6,8,11,12,18,16,14]
 def main():
     raw=decompress(BASE/'prototype/GAME.fr3')
-    assert struct.unpack_from('<H',raw)[0]==43
+    assert struct.unpack_from('<H',raw)[0]==44
     target=model(raw,'jakb-c-lod0');assert len(target['effects'])==2
     cinematic=model(decompress(BASE/'extraction/out/jak3/fr3/arenacst.fr3'),'jakc-highres-lod0')
     glb=(BASE/'prototype/merc_replacements/jakb-c-lod0.glb').read_bytes()

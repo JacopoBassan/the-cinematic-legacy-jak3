@@ -3,6 +3,7 @@ import struct
 
 import numpy as np
 from scipy.optimize import lsq_linear
+from scipy.spatial import cKDTree
 
 from build_npc_expansion import texture_bytes, vec
 from fix_faces import closest_surface, draw_list, fix_model
@@ -80,6 +81,33 @@ def fit_outfit(stock_path, replacement_path):
     for part, source in EQUIPMENT_PAIRS.items():
         delta, normal, _ = transfer(low, high[part], read, read_donor, source, range(3, 8))
         sampled[part] = delta, normal
+    # The Arena face texture also covers the bare fingers. The glove transfer
+    # alone misses the claws. Only the hands share the stock finger surface.
+    fingers = low[13]
+    ids = np.unique(read(fingers['indices']))
+    tips = read(fingers['attributes']['POSITION'])[ids]
+    skin = read_donor(high[8]['attributes']['POSITION'])
+    distance, near = cKDTree(tips).query(skin)
+    hands = distance < .05
+    if not np.array_equal(hands, abs(skin[:, 0]) > 1):
+        raise ValueError('Arena finger surface changed')
+    for channel in (5, 6):
+        # A stock claw ends at a single point (sometimes split at a UV
+        # seam). Sampling only from Arena to stock misses the little finger
+        # and thumb. Match those five landmarks in the opposite direction
+        # as well, keeping their full native travel and all seam duplicates.
+        motion = read(fingers['targets'][channel]['POSITION'])[ids]
+        ends = np.flatnonzero(np.linalg.norm(motion, axis=1) > .075)
+        landmarks, unique = np.unique(tips[ends], axis=0, return_index=True)
+        gap, match = cKDTree(skin).query(landmarks)
+        if len(landmarks) != 5 or len(set(match)) != 5 or np.max(gap) > .025:
+            raise ValueError('Unexpected alternate claw landmarks')
+        mapping = near.copy()
+        for target, source in zip(match, ends[unique]):
+            mapping[(skin == skin[target]).all(axis=1)] = source
+        for field, attr in zip(sampled[8], ('POSITION', 'NORMAL')):
+            motion = read(fingers['targets'][channel][attr])[ids]
+            field[channel, hands] = motion[mapping[hands]]
     fit_held_frown(high, read_donor, sampled, authored)
     active = sorted({int(ch) for delta, _ in sampled.values()
                      for ch in np.flatnonzero(np.max(abs(delta), axis=(1, 2)) > 1e-7)})
@@ -161,6 +189,98 @@ def fit_archive(imported, original, donor_archive, stock_glb, replacement_glb, o
     return report
 
 
+def dark_hair_texture(hair, textures):
+    """Keep the Jak II strands and opacity. Only borrow Jak 3's Dark colors.
+
+    The two hair maps have unrelated UV layouts. Use the authored palette
+    pairs at matching Jak 3 texels to map the alternate's opacity levels to
+    silver. Each vertical slice has a half-height wrap guard for filtering.
+    """
+    def pixels(t):
+        return np.frombuffer(t['pixels'], 'u1').reshape(128, 64, 4)
+
+    ref = {t['name']: t for t in textures}
+    light = pixels(ref['jakchires-hair-norm'])
+    dark = pixels(ref['jakchires-hair-dark'])
+    original = pixels(hair)
+    # Alpha stores strand intensity in both CLUTs. Static imported maps use
+    # half the alpha range of the PC animated palette source.
+    if not np.array_equal(light[..., 3], dark[..., 3]):
+        raise ValueError('Animated hair opacity changed')
+    levels = np.unique(light[..., 3])
+    rgb = np.array([dark[light[..., 3] == a, :3].mean(axis=0) for a in levels])
+    silver = np.stack([np.interp(original[..., 3] * 2., levels, values)
+                       for values in rgb.T], axis=-1)
+    slices = []
+    for t in np.linspace(0, 1, 16):
+        image = original.copy()
+        image[..., :3] = np.rint(original[..., :3] * (1-t) + silver * t)
+        slices.append(np.pad(image, ((64,64), (0,0), (0,0)), mode='wrap'))
+    return dict(hair, name='secret-outfit-dark-hair', height=4096,
+                pixels=np.concatenate(slices).tobytes())
+
+
+def dark_outfit(normal, textures, indices, vertices, native_horns):
+    """Reuse the fitted rig, clips, eye slots, equipment and all 13 channels."""
+    slots = {'jakb-facert': -12, 'jakb-facelft': -11, 'jakb-eyebrow': -9}
+    marks = {'jakb-hairtrans': 255, 'jakb-eyebrow': 254}
+    hair = next(t for t in textures if t['name'] == 'jakb-hairtrans')
+    slots['jakb-hairtrans'] = len(textures)
+    textures.append(dark_hair_texture(hair, textures))
+    effects = []
+    for effect in normal['effects']:
+        parser = Reader(effect['mod'])
+        moving, fixed = parser.draws(), parser.draws()
+        local = np.frombuffer(parser.vector(64), 'u1').reshape(-1,64).copy()
+
+        def patch(packed, buffer):
+            draw = list(DRAW.unpack(packed))
+            if draw[1] >= 0:
+                name = textures[draw[1]]['name']
+                # The Arena horns are collapsed along a single line even in
+                # the source GLB. The native strip already uses the horns
+                # joint, which drives the appearance and retraction in play.
+                if name == 'jakb-horn':
+                    if buffer is not vertices or draw[5] != 112:
+                        raise ValueError('Unexpected cinematic horn draw')
+                    return native_horns
+                if name in marks:
+                    ids = indices[draw[3]:draw[3]+draw[4]]
+                    buffer[ids, 63] = marks[name]
+                if name in slots:
+                    if draw[2] != 255:
+                        raise ValueError('A Dark palette would replace a live eye')
+                    draw[1] = slots[name]
+            return DRAW.pack(*draw)
+
+        draws = [patch(d, vertices) for d in effect['draws']]
+        mod = (draw_list([patch(d, local) for d in moving])
+               + draw_list([patch(d, vertices) for d in fixed])
+               + vec(local.tobytes(), 64) + effect['mod'][parser.pos:])
+        effects.append(dict(effect, draws=draws, mod=mod))
+    return dict(normal, name=DARK_PLAYER, effects=effects)
+
+
+def restore_eye_highlight(outfit, native, materials):
+    """Keep live iris slots and use the native highlight shared with Arena."""
+    def eye_effect(mesh):
+        pair, = (e for e in mesh['effects']
+                 if sorted(DRAW.unpack(d)[2] for d in e['draws']) == [0, 1])
+        return pair
+
+    # The importer assigns the same environment texture to several effects,
+    # including the armor and eyes. Its broad reflection obscures dark irises.
+    # Resolve the shared eyelight in GAME, not by an index in ARENACST.
+    reference = eye_effect(native)['tail']
+    eyes = eye_effect(outfit)
+    if not reference[8] or not eyes['tail'][8]:
+        raise ValueError('Missing alternate eye reflection pass')
+    index = struct.unpack_from('<I', reference, 4)[0]
+    if materials[index]['name'] != 'bam-eyelight':
+        raise ValueError('Unexpected alternate eye reflection map')
+    eyes['tail'] = eyes['tail'][:4] + reference[4:8] + eyes['tail'][8:]
+
+
 def merge_archive(base, outfit, output):
     """Replace just the alternate Merc model, preserving the released GAME assets."""
     raw, source = decompress(base), decompress(outfit)
@@ -225,11 +345,20 @@ def merge_archive(base, outfit, output):
         if tail[8]:
             struct.pack_into('<I',tail,4,texture(struct.unpack_from('<I',tail,4)[0]))
         result['effects'].append(dict(draws=draws,mod=mod,tail=bytes(tail)))
-    merged = raw[:index_start]+vec(indices.tobytes()+b''.join(appended_runs),4)+vec(vertices+b''.join(appended_vertices),64)+raw[-2:]
+    restore_eye_highlight(result, target, current)
+    from dark_vertex_runtime import METADATA_INDEX
+    result['tail'] = result['tail'][:4]+struct.pack('<I', METADATA_INDEX)+result['tail'][8:]
+    all_indices = np.frombuffer(indices.tobytes()+b''.join(appended_runs), '<u4')
+    all_vertices = np.frombuffer(vertices+b''.join(appended_vertices), 'u1').reshape(-1,64).copy()
+    horns, = (d for e in target['effects'] for d in e['draws']
+              if DRAW.unpack(d)[1] >= 0 and current[DRAW.unpack(d)[1]]['name'] == 'jakc-horn')
+    dark = dark_outfit(result, current, all_indices, all_vertices, horns)
+    if sum(e['draws'].count(horns) for e in dark['effects']) != 1:
+        raise ValueError('Missing native horns on the Dark alternate')
+    merged = raw[:index_start]+vec(all_indices.tobytes(),4)+vec(all_vertices.tobytes(),64)+raw[-2:]
     first = model(raw,'collectables-bomb-blast-lod0')
     count_offset = first['start']-8
     count = struct.unpack_from('<Q', raw, count_offset)[0]
-    dark = dict(target,name=DARK_PLAYER)
     merged = (merged[:count_offset]+struct.pack('<Q',count+1)
               +merged[count_offset+8:target['start']]+serialize(result)+serialize(dark)
               +merged[target['end']:])
@@ -247,7 +376,7 @@ def merge_archive(base, outfit, output):
 
 
 def restore_dark_variant(source, path, process):
-    """Keep vanilla alternate Dark Jak's animated palette and claw geometry."""
+    """Dispatch the cinematic alternate for both body and eye passes."""
     from dark_vertex_runtime import render_name, replace_once
     original = render_name(path, process, 'jakb-dark-c-lod0')
     fallback = f'''(if (and *cinematic-dark-eye-mesh?* (= {process} *target*)

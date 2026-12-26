@@ -1121,51 +1121,60 @@
           "view": "Eyes closed",
           "path": "jak3/expressions/daxter-eyes-closed.jpg",
           "dimensions": [
-            668,
-            315
+            1748,
+            778
           ],
-          "sha256": "d35767552bd2fe5c6549bdc33eba9d9e8fa4f592e3a1607e75cfc42b3584f44a",
-          "bytes": 120919,
+          "sha256": "202510e6b1af21d27d22c29bed6541672c16fdbe76ce5b0ec9d4bfdcdee15a67",
+          "bytes": 448857,
           "framing": {
             "sourceDimensions": [
               1920,
               1080
             ],
             "sharedCrop": [
-              870,
-              280,
-              1200,
-              565
+              525,
+              125,
+              1395,
+              865
             ],
             "sourceImagesResized": false,
             "sourcePixelEdits": false,
             "sourceCaptureSha256": {
-              "original": "1551559f7e1103c9a8523dfb9ff98660cf2038ac2367aea99f324f000d8b38d1",
-              "cinematic": "5a34688dd331b1b434413b3685b8b702346e967f517eaa820e9003160749138e"
+              "original": "41d17d156886f6844dd42335a71cd8928bee9191626feaafd7257eff53193001",
+              "cinematic": "23ebd331bd332fc03ee804a096f4f83f945fb9321a40ed40e827da95ddff7194"
             },
             "outputEncoding": {
               "format": "JPEG",
+              "lossless": false,
               "quality": 94,
               "subsampling": 0,
-              "progressive": true,
               "optimize": true,
-              "lossless": false
+              "progressive": true
             },
             "outputLayout": {
-              "header": 30,
+              "header": 38,
               "gap": 8,
               "margin": 0
             }
           },
           "matchedCapture": {
+            "scene": "Spargus",
+            "clip": "daxter-gun-stance-yellow-low",
+            "nativeFrame": 2.5,
+            "nativeEyeControlsMatched": true,
+            "matchingNativeExpressionAndGaze": true,
+            "secretEnabled": false,
+            "observerTick": 92,
+            "controlledPeak": true,
+            "controlledLid": false,
             "channel": 6,
             "weight": 9280,
-            "nativeEyeControlsMatched": true
+            "textureLid": 0
           },
-          "sourceWebP": {
-            "path": "docs/comparisons/jak3/expressions/daxter-eyes-closed.webp",
-            "commit": "6076908d89828b1c0c7ec361d745d27b1d9e1db0",
-            "sha256": "ce2db7f2ad7cdef2da7f9d3e96b907bd19a688d70fbd041afb5e85fe3fe141bd"
+          "captureBuild": {
+            "version": "local candidate based on 0.3.12",
+            "platform": "windows-x64",
+            "tooling": "v0.3.9"
           }
         },
         {
@@ -1280,8 +1289,8 @@
             2048,
             993
           ],
-          "sha256": "725fb1115e71ad9ec54d638f8092822b100fc934b99dccd7f5a2fe1e66096c7e",
-          "bytes": 788442,
+          "sha256": "a42cd6941cc629284c7adbb01451fce307b50bfa5e2523d03e60d432779eab23",
+          "bytes": 788214,
           "framing": {
             "sourceDimensions": [
               1920,
@@ -1296,8 +1305,8 @@
             "sourceImagesResized": false,
             "sourcePixelEdits": false,
             "sourceCaptureSha256": {
-              "original": "00431b4e719e0a5914ce70132e738dd1bb4c6919e47a2f32e04f7ee062316366",
-              "cinematic": "578686063168cae0c9a12326a1288680fd3f7b7e1e550cad5dab9e8f2f09fc7a"
+              "original": "64c862cfb4c5fa1bdba1406e929b3263e7090801f12164eb97995cbef929d1c6",
+              "cinematic": "65a2fd2f0818875517fc947d222339b28a70a46251a3db2d8587a05fb536f647"
             },
             "outputEncoding": {
               "format": "JPEG",
@@ -1318,13 +1327,14 @@
             "clip": "jakb-gun-stance-yellow",
             "nativeFrame": 4.0,
             "matchingNativeExpressionAndGaze": true,
-            "secretEnabled": true
+            "secretEnabled": true,
+            "tick": 167
           },
           "captureBuild": {
-            "version": "0.3.11",
+            "version": "private-candidate",
             "platform": "windows-x64",
             "openGoalVersion": "v0.3.9",
-            "cinematicGameFr3Sha256": "9c8788447b21060bb85c3cb540247164b6e5607694f251a0ebd6e0d827321f64"
+            "cinematicGameFr3Sha256": "78f06e51fb73bdfb5a7afcebe617c68318cb003f5fa4583e935c5ebae2d22ac6"
           }
         },
         {
@@ -1335,8 +1345,8 @@
             1678,
             798
           ],
-          "sha256": "5c538c5f4eb4b7b9dcd1953d690c00fa398ae9b4d88b92ed070d2c84117c07fa",
-          "bytes": 532695,
+          "sha256": "b99599c9ade459299898d8fbd3d0c65760c2e1ee246cb51b123ae981db71a929",
+          "bytes": 534304,
           "framing": {
             "sourceDimensions": [
               1920,
@@ -1351,8 +1361,8 @@
             "sourceImagesResized": false,
             "sourcePixelEdits": false,
             "sourceCaptureSha256": {
-              "original": "7c9b8f705981207c43cb8b54b9b995e540020c4ebde474729173df4d2f05f9b0",
-              "cinematic": "c7fa26d54f0c0237ebcbace352555c15c3cfe34619cad8116c1529943e908566"
+              "original": "718b6503317d7a1c2cda45f86fe89b5c98f4f5dd1d6ea859014ba7d93da42afb",
+              "cinematic": "2ea3a337feec4730b1a000c0b2801490c3fcc3ea8e3cd55adc403ec407ec0286"
             },
             "outputEncoding": {
               "format": "JPEG",
@@ -1373,13 +1383,248 @@
             "clip": "jakb-board-turn",
             "nativeFrame": 4.7966,
             "matchingNativeExpressionAndGaze": true,
-            "secretEnabled": true
+            "secretEnabled": true,
+            "tick": 232
           },
           "captureBuild": {
-            "version": "0.3.11",
+            "version": "private-candidate",
             "platform": "windows-x64",
             "openGoalVersion": "v0.3.9",
-            "cinematicGameFr3Sha256": "9c8788447b21060bb85c3cb540247164b6e5607694f251a0ebd6e0d827321f64"
+            "cinematicGameFr3Sha256": "78f06e51fb73bdfb5a7afcebe617c68318cb003f5fa4583e935c5ebae2d22ac6"
+          }
+        },
+        {
+          "subject": "Jak",
+          "view": "Jak II secret outfit running in Spargus",
+          "path": "jak3/expressions/jak-secret-running.jpg",
+          "dimensions": [
+            2284,
+            900
+          ],
+          "sha256": "6cdcca13c4c801d870cbfac5f1ae71e8acfabba064a87467a4506459b2650a75",
+          "bytes": 837221,
+          "framing": {
+            "sourceDimensions": [
+              1920,
+              1080
+            ],
+            "sharedCrop": [
+              232,
+              60,
+              1370,
+              922
+            ],
+            "sourceImagesResized": false,
+            "sourcePixelEdits": false,
+            "sourceCaptureSha256": {
+              "original": "4d0a88f2c115e3be837084fbb5320aa491c833557862db3e7aaa457329c880eb",
+              "cinematic": "20c67a55a62b72ed2af5caf420c1ca532b4d2f663e338d922568ac0bd3f30c4a"
+            },
+            "outputEncoding": {
+              "format": "JPEG",
+              "quality": 94,
+              "subsampling": 0,
+              "progressive": true,
+              "optimize": true,
+              "lossless": false
+            },
+            "outputLayout": {
+              "header": 38,
+              "gap": 8,
+              "margin": 0
+            }
+          },
+          "matchedCapture": {
+            "scene": "Spargus",
+            "clip": "jakb-walk",
+            "nativeFrame": 5.4864,
+            "matchingNativeExpressionAndGaze": true,
+            "secretEnabled": true,
+            "tick": 1223,
+            "channel3": [
+              "jakb-run",
+              "5.4864",
+              "0.0000",
+              "0.0000"
+            ]
+          },
+          "captureBuild": {
+            "version": "private-candidate",
+            "platform": "windows-x64",
+            "openGoalVersion": "v0.3.9",
+            "cinematicGameFr3Sha256": "78f06e51fb73bdfb5a7afcebe617c68318cb003f5fa4583e935c5ebae2d22ac6"
+          }
+        },
+        {
+          "subject": "Jak",
+          "view": "Dark Jak in the Jak II secret outfit",
+          "path": "jak3/expressions/jak-secret-dark.jpg",
+          "dimensions": [
+            1668,
+            1010
+          ],
+          "sha256": "211c38020c95ed6d147612cd61a06aee7ad6d7bd8327679f8d697f7d0a0485f3",
+          "bytes": 666385,
+          "framing": {
+            "sourceDimensions": [
+              1920,
+              1080
+            ],
+            "sharedCrop": [
+              530,
+              36,
+              1360,
+              1008
+            ],
+            "sourceImagesResized": false,
+            "sourcePixelEdits": false,
+            "sourceCaptureSha256": {
+              "original": "19202da469eee01bd9cf25e8ab00db16ac6a23ef135382f593bda053f4ab546b",
+              "cinematic": "860a3779a5476eb55125b34c352ef1482a5138a30ad014aca44444aebdf9ea14"
+            },
+            "outputEncoding": {
+              "format": "JPEG",
+              "quality": 94,
+              "subsampling": 0,
+              "progressive": true,
+              "optimize": true,
+              "lossless": false
+            },
+            "outputLayout": {
+              "header": 38,
+              "gap": 8,
+              "margin": 0
+            }
+          },
+          "matchedCapture": {
+            "scene": "Spargus",
+            "clip": "jakb-darkjak-get-on-fast",
+            "nativeFrame": 8.9674,
+            "matchingNativeExpressionAndGaze": true,
+            "secretEnabled": true,
+            "tick": 370
+          },
+          "captureBuild": {
+            "version": "private-candidate",
+            "platform": "windows-x64",
+            "openGoalVersion": "v0.3.9",
+            "cinematicGameFr3Sha256": "78f06e51fb73bdfb5a7afcebe617c68318cb003f5fa4583e935c5ebae2d22ac6"
+          }
+        },
+        {
+          "subject": "Jak",
+          "view": "Blaster stance from behind",
+          "path": "jak3/expressions/jak-armed-band.jpg",
+          "dimensions": [
+            2068,
+            776
+          ],
+          "sha256": "da080266ee8f9535a21da42012d5496a4a6f9839549833e9ea1e3b599dd4b4f6",
+          "bytes": 529844,
+          "framing": {
+            "sourceDimensions": [
+              1920,
+              1080
+            ],
+            "sharedCrop": [
+              450,
+              88,
+              1480,
+              826
+            ],
+            "sourceImagesResized": false,
+            "sourcePixelEdits": false,
+            "sourceCaptureSha256": {
+              "original": "8ca8b837598c43765d58d76c957b763c8babc71e81f46138913536e267b0f5f8",
+              "cinematic": "335377856a2a6f23f09b71ca46c386965e845a3af07b249f8708d34e2560d7f4"
+            },
+            "outputEncoding": {
+              "format": "JPEG",
+              "lossless": false,
+              "quality": 94,
+              "subsampling": 0,
+              "optimize": true,
+              "progressive": true
+            },
+            "outputLayout": {
+              "header": 38,
+              "gap": 8,
+              "margin": 0
+            }
+          },
+          "matchedCapture": {
+            "scene": "Spargus",
+            "clip": "jakb-gun-stance-yellow",
+            "nativeFrame": 3.25,
+            "nativeEyeControlsMatched": true,
+            "matchingNativeExpressionAndGaze": true,
+            "secretEnabled": false,
+            "observerTick": 96,
+            "controlledPeak": false,
+            "controlledLid": false
+          },
+          "captureBuild": {
+            "version": "local candidate based on 0.3.12",
+            "platform": "windows-x64",
+            "tooling": "v0.3.9"
+          }
+        },
+        {
+          "subject": "Daxter",
+          "view": "Blaster aim",
+          "path": "jak3/expressions/daxter-armed-aim.jpg",
+          "dimensions": [
+            1748,
+            778
+          ],
+          "sha256": "76a95d3cbf53e4d8e1051a01794f8317dc829d01cc9d98dcc2bba3b4f4b0af21",
+          "bytes": 494011,
+          "framing": {
+            "sourceDimensions": [
+              1920,
+              1080
+            ],
+            "sharedCrop": [
+              525,
+              125,
+              1395,
+              865
+            ],
+            "sourceImagesResized": false,
+            "sourcePixelEdits": false,
+            "sourceCaptureSha256": {
+              "original": "5522030e640e7814056138a1340f20b12b82a19918bece5d143ca4d270525807",
+              "cinematic": "c9b37924518554e761c680fa180b33bed8958120e1b3f52afe8455687ac1a26b"
+            },
+            "outputEncoding": {
+              "format": "JPEG",
+              "lossless": false,
+              "quality": 94,
+              "subsampling": 0,
+              "optimize": true,
+              "progressive": true
+            },
+            "outputLayout": {
+              "header": 38,
+              "gap": 8,
+              "margin": 0
+            }
+          },
+          "matchedCapture": {
+            "scene": "Spargus",
+            "clip": "daxter-gun-stance-yellow-low",
+            "nativeFrame": 1.0,
+            "nativeEyeControlsMatched": true,
+            "matchingNativeExpressionAndGaze": true,
+            "secretEnabled": false,
+            "observerTick": 1200,
+            "controlledPeak": false,
+            "controlledLid": false
+          },
+          "captureBuild": {
+            "version": "local candidate based on 0.3.12",
+            "platform": "windows-x64",
+            "tooling": "v0.3.9"
           }
         }
       ]

@@ -26,9 +26,9 @@ def texture(name, page, combo, size, rgba):
 
 
 def write_fr3(path, textures, merc=b'geometry', other=b'unused'):
-    raw = (b'+\0' + sized(b'GAME') + struct.pack('<Q', len(textures))
+    raw = (b',\0' + sized(b'GAME') + struct.pack('<Q', len(textures))
            + b''.join(textures) + other + struct.pack('<Q', 1)
-           + sized(b'first-model') + merc + b'+\0')
+           + sized(b'first-model') + merc + b',\0')
     path.write_bytes(struct.pack('<Q', len(raw)) + zstandard.ZstdCompressor().compress(raw))
 
 

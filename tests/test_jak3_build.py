@@ -17,6 +17,46 @@ import zstandard
 from build import fr3_asset_hash, regional_config
 
 
+class NativeArchiveTests(unittest.TestCase):
+    def test_static_objects_are_pinned_and_other_paths_cannot_defer(self):
+        import hashlib
+        import native_archives as native
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            game = 'jak3'
+            manifest = data/'goal_src'/game/'dgos/game.gd'
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text('("GAME.CGO" ("one.o" "two.go"))')
+            name = f'out/{game}/iso/GAME.CGO'
+            archive = data/name
+            archive.parent.mkdir(parents=True)
+            record = struct.pack('<I60s', 4, b'object')
+            header = struct.pack('<I60s', 2, b'GAME.CGO')
+            prefix = header + record + b'code'.ljust(16, b'\0') + record
+            archive.write_bytes(prefix + b'data'.ljust(16, b'\0'))
+            sha = hashlib.sha256(b'data').hexdigest().encode()
+            pins = {'GAME.CGO': hashlib.sha256(b'two.go\0'+sha+b'\n').hexdigest()}
+            native.verify_static(data, data, game, name, pins)
+            with self.assertRaisesRegex(ValueError, 'Unsupported native compile input'):
+                native.verify_static(data, data, game, 'iso_data/changed', pins)
+            archive.write_bytes(prefix + b'edit'.ljust(16, b'\0'))
+            with self.assertRaisesRegex(ValueError, 'modified vanilla'):
+                native.verify_static(data, data, game, name, pins)
+
+    def test_native_digest_required_after_rebuild(self):
+        import hashlib
+        import native_archives as native
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            archive = data/'GAME.CGO'
+            archive.write_bytes(b'correct')
+            config = {'checkedNativeDigests': {archive.name: hashlib.sha256(b'correct').hexdigest()}}
+            native.verify_unchanged(data, config)
+            archive.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'changed during conversion'):
+                native.verify_unchanged(data, config)
+
+
 class Jak3RegionalProfileTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='cinematic-jak3-profile-')
@@ -58,7 +98,7 @@ class Jak3RegionalProfileTests(unittest.TestCase):
             first = b'daxter-highres-lod0'
             merc = struct.pack('<Q', 2) + model(first, other_eyes, 0)
             merc += model(b'kleever-rider-lod0', kleiver_eyes, texture)
-            raw = b'+\0' + b'\0' * 16 + merc + b'\0' * 16 + b'+\0'
+            raw = b',\0' + b'\0' * 16 + merc + b'\0' * 16 + b',\0'
             path = self.data / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(struct.pack('<Q', len(raw)) + zstandard.ZstdCompressor().compress(raw))

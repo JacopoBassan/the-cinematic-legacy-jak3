@@ -170,10 +170,10 @@
          )
        )
  
-+    ;; Local cinematic prototype: submit its complete mesh in a single bucket.
++    ;; Draw each complete mesh on its native texture page, after its eye upload.
 +    (when (or (string= (-> dc mgeo name) "jakb-c-lod0") (string= (-> dc mgeo name) "daxter-lod0"))
 +      (dotimes (i 7) (set! (-> use-flags i) 0))
-+      (set! (-> use-flags 0) 1))
++      (set! (-> use-flags (-> dc default-texture-page)) 1))
 +
      ;; loop over texture groupe
      (dotimes (i 7)
