@@ -1,4 +1,4 @@
-# Jak 3: The Cinematic Legacy
+![Jak 3: The Cinematic Legacy. Original Jak and Daxter on the left, cinematic models on the right.](artwork/banner.jpg)
 
 Play Jak 3 with the cinematic character models. Includes Jak, Daxter, transformations, selected NPCs and air transport.
 

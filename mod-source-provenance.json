@@ -15,7 +15,7 @@
     "LauncherExtractor.cs": "baed2a1f3f4e6b112619943fa5dcc933dc6061f27dffa54ce0ac04f2045b3cb0",
     "LauncherExtractor.sh": "982885617e5c23f57256cae9184a7c19c19f18f2c0c48cb16b7a99ea35e06f05",
     "README.md": "13e8b02105770d8d221eaa73133e0c47ff99cbf09e5e74a42ca2dfcdd1987aa9",
-    "artwork/jak3.png": "0bbaf3f74814f18b1624f570c683e175793d52cd32e9c033096fd632665620d8",
+    "artwork/jak3.png": "a24b33fd546919b57e1ce75c111602917e194ef6c20d7cb4da75c98d9a452bdf",
     "baseline-models.json": "e1dbc100e81f08e3dece1de3f9b6acba15d036a745ac6a6c11c39f29e3543881",
     "build.py": "a131ae42b296163cfc33bd0a687f875a853103bd5ab9669e058e952dfb172dbd",
     "cinematic_eyes.py": "788fd284dcbc77a61eda03392ba363e3809f20b47579bb0fbedf11a461e4ce1c",
@@ -74,25 +74,33 @@
     "validate.py": "546177a53e8f70d7e54d7e4fa65880da630688c52532bcf4926d8ecfe0711f6c"
   },
   "artwork": {
-    "sha256": "0bbaf3f74814f18b1624f570c683e175793d52cd32e9c033096fd632665620d8",
+    "sha256": "a24b33fd546919b57e1ce75c111602917e194ef6c20d7cb4da75c98d9a452bdf",
     "dimensions": [
-      1024,
-      576
+      1280,
+      720
     ],
-    "sharedSourceCrop": [
-      700,
-      140,
-      1209,
-      716
-    ],
-    "captureHashes": {
-      "original": "509f03ab4d193109e24ab55f9ff332934d4b1a041933d9d153e2bb737daaaeae",
-      "cinematic": "0b5c38ad341948e2cf1cce01a1a8a874608fb9d5d2c2736c87c8d80c066a8e14"
-    },
-    "panelsMatchSourcePixelsExactly": true,
-    "method": "Direct screenshot crops and placement; lossless PNG",
+    "method": "Lossless PNG copy of the launcher cover. Original textured models on the left and cinematic models on the right.",
     "imageGeneration": false,
-    "resizing": false,
-    "colourChanges": false
+    "colourChanges": false,
+    "coverSha256": "77e881411bcbaf558aa6c476b392401a63dc5f0cb2ea1561d39591c6406ae87c",
+    "renderSha256": {
+      "jak": {
+        "original": "18d30b5191562f553d32e6fb57e45376e5c393d27fd7221decdc6d412d0b0fd9",
+        "cinematic": "8d91a12f40a627559e861ecef3df358de7da17a0979c00b0b096e772ca4bb1c6"
+      },
+      "daxter": {
+        "original": "dc1535155c1b2a99836518b21dcae1afae49c5dc363380b418d82f4e378cac2d",
+        "cinematic": "95087e571425cb01d1c8a233b025937fa08aafd6b057b009b719134f1007e677"
+      }
+    },
+    "banner": {
+      "file": "banner.jpg",
+      "dimensions": [
+        1920,
+        544
+      ],
+      "sha256": "0e6d0c39ad64ce9a0858940dd4ce718ff9c405eb079660a564c24ef4963fd03e",
+      "bytes": 294155
+    }
   }
 }
